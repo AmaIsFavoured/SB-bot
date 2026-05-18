@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SB</title>
+    <style>
+        body {
+            background-image: url('yellowback.png');
+            background-size: cover;
+            background-position: top center;
+            background-attachment: fixed;
+            font-family: Copperplate, Papyrus, sans-serif;
+        }
+
+        #chatbox {
+            width: 400px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.32);
+            backdrop-filter: blur(6px);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+        }
+
+        #chatlog {
+            height: 300px;
+            overflow-y: scroll;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #150184;
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.40);
+            color: #000;
+            backdrop-filter: blur(4px);
+        }
+
+        #chatlog p {
+            margin: 8px 0;
+            padding: 8px 12px;
+            background-color: rgba(255, 255, 255, 0.50);
+            border-radius: 8px;
+            max-width: 90%;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #150184;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e3cf4e;
+            color: #000;
+        }
+
+        #languageToggle {
+            width: 23%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            border: 1px solid #150184;
+            background-color: rgba(255, 255, 255, 0.4);
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="transparentschoollogo.png" alt="School Logo" class="logo">
+    </header>
+
+    <div id="chatbox">
+        <!-- Language Toggle -->
+        <select id="languageToggle" onchange="updatePlaceholder()">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+        </select>
+
+        <!-- Chat Display Area -->
+        <div id="chatlog"></div>
+
+        <!-- User Input -->
+        <input type="text" id="userInput" placeholder="Ask a question..." />
+
+        <!-- Submit Button -->
+        <button onclick="submitQuestion()">Ask</button>
+    </div>
+
+    <script>
+        function updatePlaceholder() {
+            const lang = document.getElementById("languageToggle").value;
+            const inputField = document.getElementById("userInput");
+
+            if (lang === "fr") {
+                inputField.placeholder = "Posez votre question...";
+            } else {
+                inputField.placeholder = "Ask a question...";
+            }
+        }
+
+        // Run once to apply the placeholder on load
+        window.onload = updatePlaceholder;
+    </script>
+
+    <script src="chatbot.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SB</title>
+    <style>
+        body {
+            background-image: url('yellowback.png');
+            background-size: cover;
+            background-position: top center;
+            background-attachment: fixed;
+            font-family: Copperplate, Papyrus, sans-serif;
+        }
+
+        #chatbox {
+            width: 400px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.32);
+            backdrop-filter: blur(6px);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        #chatlog {
+    height: 300px;
+    overflow-y: scroll;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+    padding: 10px; /* Adds space inside the chatlog */
+    box-sizing: border-box;
+}
+
+        input[type="text"] {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #150184;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.40);
+    color: #000; 
+    backdrop-filter: blur(4px); /* i added blur inside field */
+}
+
+#chatlog p {
+    margin: 8px 0;
+    padding: 8px 12px; /* Adds inner spacing for each message bubble */
+    background-color: rgba(255, 255, 255, 0.50);
+    border-radius: 8px;
+    max-width: 90%;
+}
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #150184;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e3cf4e;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <img src="transparentschoollogo.png" alt="School Logo" class="logo">
+    </header>
+
+    <div id="chatbox">
+        <div id="chatlog"></div>
+        <input type="text" id="userInput" placeholder="Ask a question..." />
+        <button onclick="submitQuestion()">Ask</button>
+    </div>
+
+    <script src="chatbot.js"></script>
+</body>
+</html>
